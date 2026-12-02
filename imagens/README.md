@@ -34,12 +34,24 @@ Abra `resultados/coco/resumo.json` e os painéis nas subpastas de cada imagem. O
 
 As duas fotos originais retratam cenas distintas. Elas também são cruzadas como controle de falha, no sentido de `000000044652.jpg` para `000000019221.jpg`. Os resultados cobrem essas amostras e os parâmetros escolhidos. Pares de duas capturas sobrepostas da mesma cena ainda não foram avaliados.
 
+O erro de reprojeção é a média da distância em pixels entre 16 pontos de
+uma grade na referência e suas posições após aplicar a matriz conhecida
+(referência para móvel) e depois a homografia estimada (móvel para referência).
+A grade é independente dos matches usados para estimar a homografia. O
+tempo é a mediana de cinco execuções com as imagens em memória, incluindo
+ORB, matching, RANSAC e `warpPerspective`. O tempo varia com a máquina.
+
 ### Resultados registrados
 
 | Amostra | Dimensões | MAE rotação (antes → depois) | MAE perspectiva (antes → depois) |
 |---|---:|---:|---:|
 | `000000019221.jpg` (brócolis) | 640 × 478 | 42,72 → 1,65 | 26,10 → 1,83 |
 | `000000044652.jpg` (avião) | 640 × 427 | 24,83 → 1,05 | 21,75 → 4,69 |
+
+Em 02/12/2026, a reprojeção média foi de **0,40 px** na rotação e **0,38 px**
+na perspectiva do brócolis. Para o avião, foi de **0,69 px** na rotação e
+**5,99 px** na perspectiva. A perspectiva do avião apresentou o maior erro
+geométrico, apesar da redução no MAE.
 
 Execução com OpenCV 4.14.0 e NumPy 2.5.4. O controle de cenas distintas foi
 rejeitado com quatro correspondências após o filtro de razão, abaixo do mínimo

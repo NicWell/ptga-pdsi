@@ -69,23 +69,25 @@ O comando gera os painéis e o resumo em `resultados/coco/`. Consulte os
 ## Situação atual
 
 Os testes sintéticos cobrem transformações conhecidas, formatos cinza/BGR/BGRA
-nas operações básicas e alinhamento de translações conhecidas. Consulte a
+nas operações básicas e alinhamento com translação, rotação e perspectiva.
+A execução de 02/12/2026 passou em **102 testes**. Consulte a
 [metodologia e os limites dos testes](docs/TESTES_SINTETICOS.md).
 
 **Protótipo funcional:** operações geométricas, alinhamento pela CLI,
 demonstração sintética e experimento local com duas amostras COCO val2014.
 Nos quatro pares controlados, o erro absoluto médio caiu após o alinhamento.
-O controle com cenas distintas foi rejeitado. A validação com duas capturas
+O experimento também registra reprojeção e tempo. O controle com cenas distintas
+foi rejeitado. A validação com duas capturas
 sobrepostas da mesma cena segue pendente.
 
 O guia do código atualizado com o experimento COCO fica localmente em
 `output/pdf/guia-do-codigo-pdsi.pdf`. O Git ignora esse diretório.
 
-## Próximas entregas
+## Apresentação final
 
-1. Retomar em outra sessão a avaliação de um par de capturas sobrepostas da mesma cena.
-2. Ampliar a suíte automatizada de alinhamento para rotação, perspectiva e homografias degeneradas.
-3. Medir tempo e erro de reprojeção com um procedimento reproduzível, como complemento ao MAE já registrado.
-4. Consolidar as evidências na apresentação final de 10–15 minutos e no repositório.
+A [apresentação final em PowerPoint](apresentacao/final/Transformacoes-Geometricas-e-Alinhamento.pptx)
+inclui os exemplos gerados, os resultados do experimento e notas de fala para
+aproximadamente 12 minutos e 30 segundos. Para uma demonstração, execute
+`python app.py demonstracao` e abra `resultados/demonstracao/comparacao_alinhamento.png`.
 
 Consulte [`CONTEXTO_PROJETO.md`](CONTEXTO_PROJETO.md) para decisões, integrantes, fontes e histórico, e [`AGENTS.md`](AGENTS.md) para orientar assistência por IA.

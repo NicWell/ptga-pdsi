@@ -2,7 +2,8 @@
 import cv2
 import numpy as np
 import pytest
-from src.alinhamento import alinhar
+from src.alinhamento import alinhar, estimar_homografia
+from src.demonstracao import criar_cena
 
 
 @pytest.fixture
@@ -63,3 +64,34 @@ def test_correspondencias_insuficientes(textura):
 def test_formato_nao_suportado(textura):
     with pytest.raises(ValueError, match='Formato de imagem'):
         alinhar(textura, np.zeros((256, 256, 2), dtype=np.uint8))
+
+
+@pytest.mark.parametrize("movimento", ["rotacao", "perspectiva"])
+def test_reprojeta_grade_independente(movimento):
+    referencia = criar_cena()
+    if movimento == "rotacao":
+        matriz = np.vstack([cv2.getRotationMatrix2D((159.5, 159.5), 15, 1), [0, 0, 1]])
+    else:
+        cantos = np.float32([[0, 0], [319, 0], [319, 319], [0, 319]])
+        matriz = cv2.getPerspectiveTransform(
+            cantos, np.float32([[12, 15], [298, 6], [314, 302], [10, 312]])
+        )
+    movel = cv2.warpPerspective(referencia, matriz, (320, 320))
+    cv2.setRNGSeed(2026)
+    estimada = estimar_homografia(referencia, movel)
+    grade = np.float64([[[x, y]] for x in (64, 128, 192, 256) for y in (64, 128, 192, 256)])
+    reprojetada = cv2.perspectiveTransform(cv2.perspectiveTransform(grade, matriz), estimada)
+    assert np.linalg.norm(reprojetada - grade, axis=2).max() < 3
+
+
+@pytest.mark.parametrize("matriz,inliers", [(np.zeros((3, 3)), None), (np.eye(3), 4)])
+def test_rejeita_homografia_sem_suporte(textura, monkeypatch, matriz, inliers):
+    def estimacao(origem, destino, metodo, limiar):
+        mascara = np.ones((len(origem), 1), dtype=np.uint8)
+        if inliers is not None:
+            mascara[inliers:] = 0
+        return matriz, mascara
+
+    monkeypatch.setattr(cv2, "findHomography", estimacao)
+    with pytest.raises(ValueError, match="Homografia degenerada ou com suporte insuficiente"):
+        alinhar(textura, textura)

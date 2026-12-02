@@ -2,11 +2,12 @@
 
 import json
 from pathlib import Path
+from time import perf_counter
 
 import cv2
 import numpy as np
 
-from .alinhamento import alinhar
+from .alinhamento import alinhar, estimar_homografia
 from .demonstracao import montar_painel
 from .espelhamento import espelhar
 from .redimensionamento import redimensionar
@@ -35,11 +36,22 @@ def avaliar_par(referencia, movel, matriz, pasta, nome):
         "pixels_avaliados": int(regiao.sum()),
         "mae_antes": float(np.abs(movel[regiao].astype(float) - referencia[regiao]).mean()),
     }
-    cv2.setRNGSeed(2026)
+    tempos = []
     try:
-        alinhada = alinhar(referencia, movel)
+        for _ in range(5):
+            cv2.setRNGSeed(2026)
+            inicio = perf_counter()
+            estimada = estimar_homografia(referencia, movel)
+            alinhada = cv2.warpPerspective(movel, estimada, tamanho)
+            tempos.append((perf_counter() - inicio) * 1000)
     except ValueError as erro:
         return {**resumo, "status": "rejeitado", "mensagem": str(erro)}
+    # A grade vem da transformação conhecida, sem usar os pontos ORB do ajuste.
+    grade = np.float64([(x * w, y * h) for x in (.2, .4, .6, .8)
+                        for y in (.2, .4, .6, .8)]).reshape(-1, 1, 2)
+    grade_movel = cv2.perspectiveTransform(grade, matriz)
+    reprojetada = cv2.perspectiveTransform(grade_movel, estimada)
+    erros_px = np.linalg.norm(reprojetada - grade, axis=2)
     salvar(pasta / f"{nome}_alinhada.png", alinhada)
     salvar(pasta / f"{nome}_comparacao.png", montar_painel([
         ("Referencia", referencia), ("Movel", movel), ("Alinhada", alinhada),
@@ -48,6 +60,8 @@ def avaliar_par(referencia, movel, matriz, pasta, nome):
     return {
         **resumo, "status": "aceito",
         "mae_depois": float(np.abs(alinhada[regiao].astype(float) - referencia[regiao]).mean()),
+        "reprojecao_media_px": float(erros_px.mean()),
+        "tempo_mediano_ms": float(np.median(tempos)),
     }
 
 

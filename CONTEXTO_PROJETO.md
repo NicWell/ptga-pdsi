@@ -199,3 +199,20 @@ O integrante solicitou parar o desenvolvimento neste ponto; esta atualização
   independentemente das correspondências usadas pelo RANSAC, medir a mediana do
   tempo do alinhamento com as imagens em memória e ampliar os casos sintéticos
   automatizados de rotação, perspectiva e rejeição.
+
+## 15. Fechamento para a apresentação final
+
+- Em 02/12/2026, o integrante informou que a apresentação seria no dia
+  seguinte. Os slides adotam **03/12/2026** com base nessa informação.
+- A revisão acrescentou validação de parâmetros finitos, rejeição de
+  homografias degeneradas ou com poucos inliers e testes de registro para
+  rotação e perspectiva. A execução local da suíte passou em **102 testes**.
+- A demonstração e o experimento COCO foram reproduzidos. O experimento
+  acrescenta reprojeção em uma grade independente e tempo mediano em cinco
+  execuções. A perspectiva do avião teve o maior erro de reprojeção.
+- A [apresentação final](apresentacao/final/Transformacoes-Geometricas-e-Alinhamento.pptx)
+  inclui notas de fala para cerca de 12 minutos e 30 segundos. A divisão
+  de falas permanece a cargo da equipe.
+- Capturas independentes com sobreposição seguem como avaliação futura.
+  Os casos COCO apresentados usam versões derivadas e um controle com cenas
+  distintas.

@@ -31,7 +31,8 @@ Sem ativar o ambiente virtual no Windows:
   com nearest; média conhecida na redução com linear e area; preservação de
   cor constante, dimensões e tipo nos quatro métodos.
 - Rejeição de imagens nulas/vazias, dimensões não positivas e opções inválidas;
-  preservação da imagem de entrada.
+  preservação da imagem de entrada. Rotação e translação rejeitam `NaN` e
+  infinito nos parâmetros de movimento.
 
 Rotação e translação usam matrizes afins 2 × 3, interpolação linear e bordas
 constantes pretas pelos padrões atuais do OpenCV. O redimensionamento seleciona
@@ -59,9 +60,15 @@ Os casos de falha incluem imagem nula/vazia em cada entrada, falta de textura
 em cada entrada, mínimo menor que quatro, exigência de correspondências acima
 do limite de pontos do detector e formato de dois canais não suportado.
 
+Os casos de rotação e perspectiva transformam uma cena sintética com uma
+matriz conhecida. Uma grade de 16 pontos, independente das correspondências
+ORB, passa pela matriz conhecida e pela estimada. Cada ponto deve voltar
+a menos de 3 pixels da posição de origem. Testes com retorno controlado de
+`findHomography` verificam a rejeição de matriz singular e de suporte insuficiente.
+
 ## Resultado e limites
 
-Em 12/11/2026: **95 testes passaram**, com Python 3.15.0, NumPy 2.5.4,
+Em 02/12/2026, **102 testes passaram** com Python 3.15.0, NumPy 2.5.4,
 OpenCV 4.14.0 e pytest 9.2.0.
 
 A suíte inclui um teste da CLI `demonstracao`, executada em diretório temporário:
@@ -69,9 +76,8 @@ verifica a geração dos painéis, a redução do erro no par sintético, a mens
 de falha sem textura registrada no JSON e a consistência do MAE com os PNGs salvos.
 O guia `DEMONSTRACAO.md` descreve as comparações visuais já disponíveis.
 
-Isso não valida alinhamento com rotação ou perspectiva, cenas reais, ausência
-de sobreposição, qualidade da homografia em casos degenerados ou desempenho.
-Também faltam testes dos subcomandos individuais da CLI, de parâmetros não finitos e de tipos de dados
-incompatíveis. Os testes de cubic verificam identidade e cor constante, sem
-comparação quantitativa em padrões variáveis. Não foram gerados slides
-ou resultados sobre imagens reais nesta etapa.
+A suíte usa cenas sintéticas com parâmetros controlados. A
+[avaliação COCO](../imagens/README.md#reproduzir-o-teste-com-o-coco-val2014)
+cobre desempenho local, versões derivadas de duas fotos e um controle com
+cenas distintas. A avaliação de capturas independentes da mesma cena segue
+pendente.
