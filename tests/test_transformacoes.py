@@ -92,3 +92,14 @@ def test_entrada_preservada(imagem):
     espelhar(imagem)
     redimensionar(imagem, 7, 3)
     np.testing.assert_array_equal(imagem, original)
+
+
+@pytest.mark.parametrize("valor", [np.nan, np.inf, -np.inf])
+def test_rejeita_parametros_nao_finitos(valor):
+    imagem = np.zeros((5, 5), dtype=np.uint8)
+    with pytest.raises(ValueError, match="finito"):
+        rotacionar(imagem, valor)
+    with pytest.raises(ValueError, match="finitos"):
+        transladar(imagem, valor, 0)
+    with pytest.raises(ValueError, match="finitos"):
+        transladar(imagem, 0, valor)
