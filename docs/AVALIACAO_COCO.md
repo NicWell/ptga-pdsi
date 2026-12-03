@@ -75,3 +75,20 @@ foto. O procedimento pressupõe referência disponível. A taxa observada tem
 como unidade o par, com cinco pares correlacionados por foto. O desempenho
 sob combinações de deformações, desfoque e capturas independentes permanece
 fora desta avaliação.
+
+## Créditos das fotos da apresentação
+
+Os slides mostram a referência normalizada, uma versão deformada pelo
+projeto e a saída do alinhamento. As duas versões processadas derivam da
+foto original e são disponibilizadas sob os termos da licença indicada na
+tabela. O código do repositório segue sua própria licença.
+
+| ID COCO val2014 | Exemplo | Autoria e foto original | Licença da foto e dos derivados exibidos |
+|---|---|---|---|
+| 113461 | Espelhamento corrigido, erro < 0,01 px | [Healey McFabulous, *Hambone Holiday Exhaustion*](https://www.flickr.com/photos/hmcfabulous/6442951447/) | [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) |
+| 556157 | Perspectiva fora do limiar, erro 13,57 px | [Patrick Byrne, *It's a Bird ...*](https://www.flickr.com/photos/pbyrne/528663474/) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| 528364 | Rotação corrigida, erro 0,17 px | [Danumurthi Mahendra, *Economy Trains No More*](https://www.flickr.com/photos/dmahendra/9719161750/) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| 426202 | Translação corrigida, erro 0,41 px | [Michael Coghlan, *10.35 in the Suburbs*](https://www.flickr.com/photos/mikecogh/7341106464/) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+
+Referência do dataset: Lin, T.-Y. et al. *Microsoft COCO: Common Objects in
+Context*. ECCV 2014, p. 740–755. [Artigo original](https://doi.org/10.1007/978-3-319-10602-1_48)

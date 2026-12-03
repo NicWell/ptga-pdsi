@@ -56,6 +56,19 @@ A variante com duas hipóteses acertou **991/1.000 casos (99,1%)**, com tempo
 mediano de **34,6 ms** na máquina de teste. Veja o protocolo, as falhas e a
 comparação com o alinhamento direto na [avaliação em lote](docs/AVALIACAO_COCO.md).
 
+### Fonte das imagens
+
+O experimento usa 200 fotografias da divisão **val2014** do
+[Microsoft COCO](https://cocodataset.org/#download). Cada original serve como
+referência para cinco deformações geométricas geradas pelo projeto. Cite
+Lin et al., *Microsoft COCO: Common Objects in Context*, ECCV 2014.
+[Artigo do dataset](https://doi.org/10.1007/978-3-319-10602-1_48)
+
+O comando gera `amostra.json` em `resultados/coco-lote/` com os IDs, os
+links de origem e as licenças individuais. Os arquivos originais baixados
+ficam no cache local, fora do Git. Os quatro exemplos da apresentação
+têm créditos na [documentação do experimento](docs/AVALIACAO_COCO.md#créditos-das-fotos-da-apresentação).
+
 Para reproduzir o experimento com duas fotografias do COCO val2014, coloque os
 originais indicados no [catálogo](imagens/catalogo.json) em `imagens/originais/`
 e execute:
@@ -97,8 +110,8 @@ O guia do código atualizado com o experimento COCO fica localmente em
 ## Apresentação final
 
 A [apresentação final em PowerPoint](apresentacao/final/Transformacoes-Geometricas-e-Alinhamento.pptx)
-inclui os exemplos gerados, os resultados do experimento e notas de fala para
-aproximadamente 14 minutos e 30 segundos. Para uma demonstração, execute
+inclui quatro exemplos visuais do lote, os resultados do experimento e notas
+de fala para aproximadamente 14 minutos e 25 segundos. Para uma demonstração, execute
 `python app.py demonstracao` e abra `resultados/demonstracao/comparacao_alinhamento.png`.
 
 Consulte [`CONTEXTO_PROJETO.md`](CONTEXTO_PROJETO.md) para decisões, integrantes, fontes e histórico, e [`AGENTS.md`](AGENTS.md) para orientar assistência por IA.
