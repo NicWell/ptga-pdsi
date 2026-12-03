@@ -216,3 +216,16 @@ O integrante solicitou parar o desenvolvimento neste ponto; esta atualização
 - Capturas independentes com sobreposição seguem como avaliação futura.
   Os casos COCO apresentados usam versões derivadas e um controle com cenas
   distintas.
+
+## 16. Recorte confirmado após a última aula
+
+- Segundo o integrante, o professor esclareceu que o objetivo é corrigir
+  deformações geométricas e medir acerto e tempo sobre cerca de 200 fotos
+  COCO. O integrante confirmou que placas de veículos eram um exemplo
+  de aplicação.
+- A equipe adotou a avaliação por reprojeção de uma grade, com limiar de
+  3 px, em cinco deformações isoladas por referência. O protocolo, os
+  resultados medidos e as limitações estão em [AVALIACAO_COCO.md](docs/AVALIACAO_COCO.md).
+- A comparação do lote mostrou 791/1.000 acertos no alinhamento direto e
+  991/1.000 quando também se testa a hipótese de espelhamento horizontal.
+  A opção pode ser ativada na CLI de alinhamento.

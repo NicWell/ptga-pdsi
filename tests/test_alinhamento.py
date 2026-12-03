@@ -95,3 +95,10 @@ def test_rejeita_homografia_sem_suporte(textura, monkeypatch, matriz, inliers):
     monkeypatch.setattr(cv2, "findHomography", estimacao)
     with pytest.raises(ValueError, match="Homografia degenerada ou com suporte insuficiente"):
         alinhar(textura, textura)
+
+
+@pytest.mark.parametrize("espelhada", [False, True])
+def test_alinhamento_com_hipotese_de_espelho(textura, espelhada):
+    movel = cv2.flip(textura, 1) if espelhada else textura.copy()
+    alinhada = alinhar(textura, movel, considerar_espelho=True)
+    np.testing.assert_array_equal(alinhada, textura)

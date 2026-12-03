@@ -10,7 +10,7 @@ Projeto acadêmico da disciplina **Processamento Digital de Sinais e Imagens** (
 - Registro/alinhamento de duas imagens com ORB, correspondência de descritores, RANSAC e homografia (protótipo sujeito a testes).
 - Comparação da imagem de entrada com os resultados.
 
-Os requisitos originais do professor são Python, OpenCV, operações geométricas e alinhamento, dataset COCO **sugerido**, apresentação de acompanhamento e apresentação final de **10–15 min** cada, além de apresentação e repositório. A interface gráfica é opcional.
+O enunciado original pede Python, OpenCV, operações geométricas e alinhamento, com apresentação de acompanhamento e final de **10–15 min** cada, e apresentação e repositório como entregáveis. Segundo o esclarecimento em aula relatado pelo integrante, a avaliação deve usar cerca de 200 imagens COCO e medir acerto e tempo da correção geométrica.
 
 ## Preparação (Windows PowerShell)
 
@@ -44,6 +44,17 @@ python -m pytest -q
 ```
 
 O comando de alinhamento necessita duas imagens da mesma cena, com sobreposição e pontos característicos suficientes. Caso não haja correspondências adequadas, o script informa o erro.
+Acrescente `--considerar-espelho` para testar também a hipótese de espelhamento horizontal.
+
+Para executar a avaliação em **200 fotos e 1.000 pares**:
+
+```powershell
+python -m src.avaliacao_coco
+```
+
+A variante com duas hipóteses acertou **991/1.000 casos (99,1%)**, com tempo
+mediano de **34,6 ms** na máquina de teste. Veja o protocolo, as falhas e a
+comparação com o alinhamento direto na [avaliação em lote](docs/AVALIACAO_COCO.md).
 
 Para reproduzir o experimento com duas fotografias do COCO val2014, coloque os
 originais indicados no [catálogo](imagens/catalogo.json) em `imagens/originais/`
@@ -70,7 +81,7 @@ O comando gera os painéis e o resumo em `resultados/coco/`. Consulte os
 
 Os testes sintéticos cobrem transformações conhecidas, formatos cinza/BGR/BGRA
 nas operações básicas e alinhamento com translação, rotação e perspectiva.
-A execução de 02/12/2026 passou em **102 testes**. Consulte a
+A execução de 02/12/2026 passou em **108 testes**. Consulte a
 [metodologia e os limites dos testes](docs/TESTES_SINTETICOS.md).
 
 **Protótipo funcional:** operações geométricas, alinhamento pela CLI,
@@ -87,7 +98,7 @@ O guia do código atualizado com o experimento COCO fica localmente em
 
 A [apresentação final em PowerPoint](apresentacao/final/Transformacoes-Geometricas-e-Alinhamento.pptx)
 inclui os exemplos gerados, os resultados do experimento e notas de fala para
-aproximadamente 12 minutos e 30 segundos. Para uma demonstração, execute
+aproximadamente 14 minutos e 30 segundos. Para uma demonstração, execute
 `python app.py demonstracao` e abra `resultados/demonstracao/comparacao_alinhamento.png`.
 
 Consulte [`CONTEXTO_PROJETO.md`](CONTEXTO_PROJETO.md) para decisões, integrantes, fontes e histórico, e [`AGENTS.md`](AGENTS.md) para orientar assistência por IA.
