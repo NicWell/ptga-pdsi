@@ -28,6 +28,8 @@ def main():
         if nome == "alinhamento":
             p.add_argument("--referencia", required=True)
             p.add_argument("--movel", required=True)
+            p.add_argument("--considerar-espelho", action="store_true",
+                           help="Testa também a hipótese de espelhamento horizontal")
         else:
             p.add_argument("--entrada", required=True)
         if nome == "rotacao": p.add_argument("--angulo", type=float, required=True)
@@ -48,7 +50,8 @@ def main():
             print(f"Falha esperada sem textura: {resumo['falha_sem_textura']}")
             return
         if args.operacao == "alinhamento":
-            resultado = alinhar(carregar(args.referencia), carregar(args.movel))
+            resultado = alinhar(carregar(args.referencia), carregar(args.movel),
+                                considerar_espelho=args.considerar_espelho)
         else:
             imagem = carregar(args.entrada)
             if args.operacao == "rotacao": resultado = rotacionar(imagem, args.angulo)

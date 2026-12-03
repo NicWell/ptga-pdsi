@@ -3,18 +3,50 @@ import cv2
 import numpy as np
 
 
-def alinhar(referencia: np.ndarray, movel: np.ndarray, minimo_correspondencias: int = 10) -> np.ndarray:
+def alinhar(referencia: np.ndarray, movel: np.ndarray, minimo_correspondencias: int = 10,
+            *, considerar_espelho: bool = False) -> np.ndarray:
     """Retorna a imagem móvel alinhada às dimensões da referência.
 
     Requer cena comum e textura suficiente. Falhas são informadas por ValueError.
     """
-    homografia = estimar_homografia(referencia, movel, minimo_correspondencias)
+    estimador = estimar_com_hipotese_de_espelho if considerar_espelho else estimar_homografia
+    homografia = estimador(referencia, movel, minimo_correspondencias)
     altura, largura = referencia.shape[:2]
     return cv2.warpPerspective(movel, homografia, (largura, altura))
 
 
 def estimar_homografia(referencia: np.ndarray, movel: np.ndarray, minimo_correspondencias: int = 10) -> np.ndarray:
     """Estima o mapeamento da imagem móvel para a referência."""
+    homografia, _ = _estimar_com_suporte(referencia, movel, minimo_correspondencias)
+    return homografia
+
+
+def estimar_com_hipotese_de_espelho(referencia: np.ndarray, movel: np.ndarray,
+                                   minimo_correspondencias: int = 10) -> np.ndarray:
+    """Compara a hipótese direta e a de espelho pelo suporte ao RANSAC."""
+    if referencia is None or movel is None or referencia.size == 0 or movel.size == 0:
+        raise ValueError("Imagens inválidas")
+    if minimo_correspondencias < 4:
+        raise ValueError("Mínimo de correspondências deve ser >= 4")
+    melhor = None
+    maior_suporte = 0
+    for espelhada in (False, True):
+        candidata = cv2.flip(movel, 1) if espelhada else movel
+        try:
+            matriz, inliers = _estimar_com_suporte(referencia, candidata, minimo_correspondencias)
+        except ValueError:
+            continue
+        if inliers > maior_suporte:
+            if espelhada:
+                matriz = matriz @ np.array([[-1, 0, movel.shape[1] - 1],
+                                            [0, 1, 0], [0, 0, 1]], dtype=float)
+            melhor, maior_suporte = matriz, inliers
+    if melhor is None:
+        raise ValueError("Sem homografia confiável nas hipóteses direta e espelhada")
+    return melhor
+
+
+def _estimar_com_suporte(referencia, movel, minimo_correspondencias):
     if referencia is None or movel is None or referencia.size == 0 or movel.size == 0:
         raise ValueError("Imagens inválidas")
     if minimo_correspondencias < 4:
@@ -50,4 +82,4 @@ def estimar_homografia(referencia: np.ndarray, movel: np.ndarray, minimo_corresp
     if (inliers < minimo_correspondencias or inliers / len(bons) < 0.3
             or np.linalg.matrix_rank(homografia) < 3):
         raise ValueError("Homografia degenerada ou com suporte insuficiente de correspondências")
-    return homografia
+    return homografia, inliers
